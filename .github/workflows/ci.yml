@@ -19,7 +19,9 @@ jobs:
       - run: npm ci
       - run: npm test
       - name: Check shell scripts
-        run: shellcheck docker/entrypoint.sh
+        run: |
+          shellcheck docker/entrypoint.sh test/e2e/pterodactyl.sh
+          jq -r .scripts.installation.script examples/pterodactyl/egg-mendil-nodejs.json | shellcheck -s bash -
 
   e2e:
     name: e2e (native engine, ${{ matrix.server }})
@@ -53,6 +55,36 @@ jobs:
         env:
           TS_HOST: 127.0.0.1
           TS_PORT: 9987
+
+  egg:
+    name: e2e (Pterodactyl egg)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+      - run: npm ci
+      - name: Install ffmpeg (for the test tone)
+        run: sudo apt-get update && sudo apt-get install -y --no-install-recommends ffmpeg
+      - name: Start a TeamSpeak server
+        run: |
+          docker run -d --name ts -e TS3SERVER_LICENSE=accept -p 9987:9987/udp teamspeak:latest
+          for _ in $(seq 60); do docker logs ts 2>&1 | grep -q 'listening on 0.0.0.0:9987' && break; sleep 2; done
+      - name: Install Mendil with the egg's install script
+        run: mkdir -p "$SERVER_DIR" && test/e2e/pterodactyl.sh install
+        env:
+          SERVER_DIR: ${{ runner.temp }}/server
+      - name: Run the end-to-end test against Mendil in the egg's image
+        run: node test/e2e/native-e2e.mjs
+        env:
+          TS_HOST: 127.0.0.1
+          TS_PORT: 9987
+          SERVER_DIR: ${{ runner.temp }}/server
+          MENDIL_LAUNCHER: test/e2e/pterodactyl.sh
+      - name: Clean up
+        if: always()
+        run: docker rm -f mendil-egg ts || true
 
   docker:
     runs-on: ubuntu-latest

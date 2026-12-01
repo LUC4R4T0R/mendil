@@ -5,6 +5,13 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 ## [Unreleased]
 
+### Added
+- A second Pterodactyl/Pelican egg, `examples/pterodactyl/egg-mendil-nodejs.json`, on Pelican's stock Node.js image: its install script downloads Mendil and a standalone yt-dlp into the server folder, and yt-dlp keeps itself up to date there. CI installs and runs it the way Pterodactyl does on every change.
+
+### Changed
+- Under Pterodactyl, Mendil itself picks the native engine, the `cache` folder in the server folder and the server's port for the web panel. These were set by the image's entrypoint before, so they now work on any image.
+- The yt-dlp updater also updates a standalone yt-dlp file on PATH that Mendil can write to, keeping the previous file to roll back to.
+
 ## [0.7.3] - 2026-12-01
 
 ### Changed

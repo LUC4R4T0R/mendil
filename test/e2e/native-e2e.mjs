@@ -75,7 +75,10 @@ const panelPort = await new Promise((resolve) => {
   });
 });
 const output = [];
-mendil = spawn(process.execPath, [path.join(ROOT, 'src/index.js')], {
+// MENDIL_LAUNCHER starts Mendil some other way, with the same environment
+// (test/e2e/pterodactyl.sh runs it the way Pterodactyl does).
+const launcher = process.env.MENDIL_LAUNCHER;
+mendil = spawn(launcher || process.execPath, launcher ? [] : [path.join(ROOT, 'src/index.js')], {
   env: {
     ...process.env,
     TS3_HOST: host,
