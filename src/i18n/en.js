@@ -27,6 +27,7 @@ export default {
   usagePlay: 'Usage: {prefix}play <YouTube or Spotify link, or search terms>',
   queueFull: 'The queue is full (max {max} tracks).',
   notFound: 'Not found: {reason}',
+  spotifyRefused: "Spotify sent nothing for this link. Either the link is wrong, or Spotify won't show it to this server: Spotify isn't available in every country and blocks some networks. YouTube links and searches don't depend on Spotify.",
   tooLong: 'That track is too long (max {max}).',
   noResults: 'Nothing found.',
   playlistAdded: 'Added {count} tracks to the queue.',

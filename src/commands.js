@@ -50,6 +50,7 @@ export function createCommands(bot) {
         case 'busy': return ctx.reply(t('busy'));
         case 'blockedUrl': return ctx.reply(t('blockedUrl'));
         case 'youtubeBlocked': return ctx.reply(t('youtubeBlocked', { url: YOUTUBE_DOCS_URL }));
+        case 'spotifyRefused': return ctx.reply(t('spotifyRefused'));
         case 'tooLong': return ctx.reply(t('tooLong', { max: formatDuration(config.player.maxTrackDuration) }));
         case 'noResults': return ctx.reply(t('noResults'));
         default: return ctx.reply(t('notFound', { reason: safe(result.reason ?? '') }));

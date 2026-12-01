@@ -9,7 +9,7 @@ import { isSpotifyInput, pickYoutubeMatch, resolveSpotify } from './spotify.js';
  *   { ok: true, added: [tracks], position, wasIdle, playlistTitle, tooLong }
  * Spotify links become tracks with `search` set (see spotify.js); findOnYoutube() resolves them.
  *   { ok: false, error: 'empty' | 'queueFull' | 'userLimit' | 'busy' | 'blockedUrl' | 'youtubeBlocked'
- *                       | 'notFound' | 'tooLong' | 'noResults', reason? }
+ *                       | 'spotifyRefused' | 'notFound' | 'tooLong' | 'noResults', reason? }
  * `limited` counts tracks left out because of MAX_QUEUE_PER_USER (pass `limit: true` to apply it).
  */
 export function createRequests(bot) {
@@ -19,6 +19,7 @@ export function createRequests(bot) {
     if (err.busy) return { ok: false, error: 'busy' };
     if (err.blockedUrl) return { ok: false, error: 'blockedUrl' };
     if (isYoutubeBlock(err.message)) return { ok: false, error: 'youtubeBlocked' };
+    if (err.spotifyRefused) return { ok: false, error: 'spotifyRefused' };
     return { ok: false, error: 'notFound', reason: err.message };
   }
 

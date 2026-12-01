@@ -18,6 +18,8 @@ TeamSpeak has announced that TS3 reaches end-of-life at the end of 2027, but has
 **Spotify / SoundCloud?**
 Paste a Spotify song, album or playlist link (`open.spotify.com/...` or `spotify.link/...`). Spotify doesn't let anyone else play its audio, so Mendil reads the song list from Spotify's public embed page (no account or API key needed) and plays each song from YouTube. It picks the result whose length matches Spotify's, so it usually gets the album version rather than a music video. The lookup happens just before a song plays, so a long playlist joins the queue at once. Spotify's page lists at most about 100 songs of a playlist, and `MAX_PLAYLIST_ITEMS` still applies. Private playlists can't be read.
 
+If every Spotify link answers "Spotify sent nothing for this link", Spotify isn't showing its pages to your server. Spotify isn't available in every country and blocks some networks. Check from the server with `curl -s https://open.spotify.com/embed/track/5SLOJVrB9mTO4UimE6gnZw | grep -c '"data":null'`: `1` means Spotify sent the empty page. YouTube links and searches don't depend on Spotify.
+
 yt-dlp supports SoundCloud and many other sites, and direct links usually work.
 
 **Who can use the bot?**

@@ -5,6 +5,9 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 ## [Unreleased]
 
+### Changed
+- When Spotify sends an empty page for a link, Mendil now says that the link may be wrong or that Spotify may not serve the bot's server (a country without Spotify, or a blocked network), instead of "Not found: Spotify did not return anything for this link". The FAQ shows how to check this from the server. ([#21](https://github.com/ulaski/mendil/issues/21))
+
 ## [0.7.2] - 2026-11-15
 
 ### Added

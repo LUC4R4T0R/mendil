@@ -51,7 +51,11 @@ export function parseEmbedPage(html) {
   const m = html.match(/<script id="__NEXT_DATA__" type="application\/json">([\s\S]*?)<\/script>/);
   if (!m) throw new Error('Spotify changed its page; the link could not be read');
   const entity = JSON.parse(m[1])?.props?.pageProps?.state?.data?.entity;
-  if (!entity?.type) throw new Error('Spotify did not return anything for this link');
+  if (!entity?.type) {
+    // Spotify sends an empty page (`data: null`) both for a link that doesn't exist and for
+    // a server it won't serve (a country without Spotify, or a blocked network).
+    throw Object.assign(new Error('Spotify sent nothing for this link'), { spotifyRefused: true });
+  }
   if (entity.type === 'track') {
     const track = toTrack({
       title: entity.name ?? entity.title,

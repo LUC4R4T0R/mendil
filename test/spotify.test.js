@@ -46,6 +46,9 @@ test('an album or playlist lists its songs; entries without a Spotify song are s
 
 test('a page without data gives a clear error', () => {
   assert.throws(() => parseEmbedPage('<html>nothing</html>'), /Spotify changed its page/);
+  // What Spotify sends for a link that doesn't exist, or to a server it won't serve.
+  const empty = `<html><script id="__NEXT_DATA__" type="application/json">${JSON.stringify({ props: { pageProps: { state: { data: null } } } })}</script></html>`;
+  assert.throws(() => parseEmbedPage(empty), (err) => err.spotifyRefused === true);
 });
 
 test('resolveSpotify reads the embed page, and follows spotify.link short links', async () => {

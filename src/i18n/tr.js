@@ -23,6 +23,7 @@ export default {
   usagePlay: 'Kullanım: {prefix}play <YouTube ya da Spotify linki, veya arama>',
   queueFull: 'Kuyruk dolu (en fazla {max} şarkı).',
   notFound: 'Bulunamadı: {reason}',
+  spotifyRefused: 'Spotify bu link için bir şey göndermedi. Ya link yanlış ya da Spotify bu sunucuya göstermiyor: Spotify her ülkede yok ve bazı ağları engelliyor. YouTube linkleri ve aramalar Spotify\'a bağlı değil.',
   tooLong: 'Şarkı çok uzun (en fazla {max}).',
   noResults: 'Hiçbir sonuç bulunamadı.',
   playlistAdded: '{count} şarkı kuyruğa eklendi.',
