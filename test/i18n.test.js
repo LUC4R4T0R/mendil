@@ -1,5 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import vm from 'node:vm';
 import { LANGUAGES, createI18n } from '../src/i18n/index.js';
 import { createCommands } from '../src/commands.js';
 
@@ -30,6 +32,33 @@ for (const [lang, dict] of Object.entries(LANGUAGES)) {
     }
     assert.ok(en.t('volume', { volume: 5 }).includes('5'));
     assert.ok(tr.t('volume', { volume: 5 }).includes('5'));
+  });
+}
+
+// The web panel keeps its own strings (STRINGS in app.js, a browser script). Without this a new
+// chat language would leave the panel in English and no test would notice.
+function panelStrings() {
+  const src = fs.readFileSync(new URL('../src/panel/public/app.js', import.meta.url), 'utf8');
+  const start = src.indexOf('const STRINGS = {');
+  const end = src.indexOf('\n};\n', start);
+  assert.ok(start !== -1 && end !== -1, 'STRINGS not found in app.js');
+  return vm.runInNewContext(`(${src.slice(start + 'const STRINGS = '.length, end + 2)})`);
+}
+
+test('the web panel has the same languages as the chat', () => {
+  assert.deepEqual(Object.keys(panelStrings()).sort(), Object.keys(LANGUAGES).sort());
+});
+
+for (const [lang, dict] of Object.entries(panelStrings())) {
+  if (lang === 'en') continue;
+
+  test(`panel ${lang}: has the same keys and placeholders as en`, () => {
+    const en = panelStrings().en;
+    assert.deepEqual(keys(dict).sort(), keys(en).sort());
+    for (const key of keys(en)) {
+      const raw = (d) => key.split('.').reduce((n, p) => n[p], d);
+      assert.deepEqual(placeholders(raw(dict)), placeholders(raw(en)), key);
+    }
   });
 }
 

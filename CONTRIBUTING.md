@@ -53,4 +53,6 @@ On Apple Silicon this runs under x86_64 emulation. It is slow but works. The nat
 1. Copy `src/i18n/en.js` to `src/i18n/<code>.js` and translate the values. Keep the `{placeholders}`.
 2. Optionally add command aliases in `commandAliases` and loop-mode names in `loopAliases`.
 3. Register the file in `src/i18n/index.js`.
-4. Run `npm test`. It checks that every key and placeholder exists and that aliases don't collide.
+4. Translate the web panel: in `src/panel/public/app.js`, copy the `en` block of `STRINGS` to a new `<code>` block and translate its values the same way.
+5. Add the code to `BOT_LANGUAGE` on the configuration page (`site/src/content/docs/reference/configuration.md`).
+6. Run `npm test`. It checks that the chat and the panel have every key and placeholder and that aliases don't collide.
