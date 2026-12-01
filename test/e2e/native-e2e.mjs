@@ -25,6 +25,7 @@ const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'mendil-e2e-'));
 const log = (...a) => console.log(`[e2e] ${a.join(' ')}`);
 let mendil;
 let failed = false;
+let stopping = false;
 
 function fail(message) {
   failed = true;
@@ -101,7 +102,7 @@ mendil = spawn(launcher || process.execPath, launcher ? [] : [path.join(ROOT, 's
 });
 for (const s of [mendil.stdout, mendil.stderr]) s.on('data', (c) => output.push(c.toString()));
 mendil.on('exit', (code) => {
-  if (!failed && code !== null && code !== 0) log(`Mendil exited early with ${code}`);
+  if (!failed && !stopping && code !== null && code !== 0) log(`Mendil exited early with ${code}`);
 });
 
 // 3. A test client: sends commands, collects replies and counts Mendil's voice frames.
@@ -203,6 +204,7 @@ try {
   console.error(output.join('').split('\n').slice(-60).join('\n'));
 } finally {
   await client.disconnect().catch(() => {});
+  stopping = true;
   mendil.kill('SIGTERM');
   server.close();
   await sleep(500);
