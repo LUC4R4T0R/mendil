@@ -68,7 +68,7 @@ src/state.js                saves/restores the queue across restarts
 src/stats.js                periodic CPU/memory/timing log line
 src/ytdlp.js                resolves links, playlists and searches
 src/ytdlp-update.js         background yt-dlp updates with self-test and rollback
-src/i18n/                   chat messages per language
+src/i18n/                   chat messages per language (the panel's are in src/panel/public/app.js)
 src/ts3/client-process.js   runs the TS3 client and pre-configures settings.db
 src/ts3/clientquery.js      ClientQuery (telnet) client
 src/ts3/protocol.js         TS3 query escaping/parsing
