@@ -5,9 +5,12 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 ## [Unreleased]
 
+## [0.7.3] - 2026-12-01
+
 ### Changed
-- The translation guide now covers the web panel's strings too, and a test checks that the panel has every chat language with the same keys and placeholders.
 - When Spotify sends an empty page for a link, Mendil now says that the link may be wrong or that Spotify may not serve the bot's server (a country without Spotify, or a blocked network), instead of "Not found: Spotify did not return anything for this link". The FAQ shows how to check this from the server. ([#21](https://github.com/ulaski/mendil/issues/21))
+- The translation guide now covers the web panel's strings too, and a test checks that the panel has every chat language with the same keys and placeholders.
+- Updated Node.js to 26.13.1, ffmpeg to 9.1, and the native engine's TeamSpeak library (`@honeybbq/teamspeak`) to 1.0.0-beta.31.
 
 ## [0.7.2] - 2026-11-15
 
@@ -166,7 +169,8 @@ First public version of 🧻 Mendil.
 - A `stats:` log line every 10 minutes, and `/tmp/mendil-health.json` with connection details.
 - English and Turkish chat messages (`BOT_LANGUAGE`). Adding a language means translating one file.
 
-[Unreleased]: https://github.com/ulaski/mendil/compare/v0.7.2...HEAD
+[Unreleased]: https://github.com/ulaski/mendil/compare/v0.7.3...HEAD
+[0.7.3]: https://github.com/ulaski/mendil/compare/v0.7.2...v0.7.3
 [0.7.2]: https://github.com/ulaski/mendil/compare/v0.7.1...v0.7.2
 [0.7.1]: https://github.com/ulaski/mendil/compare/v0.7.0...v0.7.1
 [0.7.0]: https://github.com/ulaski/mendil/compare/v0.6.2...v0.7.0
