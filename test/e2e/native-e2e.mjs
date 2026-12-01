@@ -25,6 +25,7 @@ const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'mendil-e2e-'));
 const log = (...a) => console.log(`[e2e] ${a.join(' ')}`);
 let mendil;
 let failed = false;
+let stopping = false;
 
 function fail(message) {
   failed = true;
@@ -75,7 +76,10 @@ const panelPort = await new Promise((resolve) => {
   });
 });
 const output = [];
-mendil = spawn(process.execPath, [path.join(ROOT, 'src/index.js')], {
+// MENDIL_LAUNCHER starts Mendil some other way, with the same environment
+// (test/e2e/pterodactyl.sh runs it the way Pterodactyl does).
+const launcher = process.env.MENDIL_LAUNCHER;
+mendil = spawn(launcher || process.execPath, launcher ? [] : [path.join(ROOT, 'src/index.js')], {
   env: {
     ...process.env,
     TS3_HOST: host,
@@ -98,7 +102,7 @@ mendil = spawn(process.execPath, [path.join(ROOT, 'src/index.js')], {
 });
 for (const s of [mendil.stdout, mendil.stderr]) s.on('data', (c) => output.push(c.toString()));
 mendil.on('exit', (code) => {
-  if (!failed && code !== null && code !== 0) log(`Mendil exited early with ${code}`);
+  if (!failed && !stopping && code !== null && code !== 0) log(`Mendil exited early with ${code}`);
 });
 
 // 3. A test client: sends commands, collects replies and counts Mendil's voice frames.
@@ -200,6 +204,7 @@ try {
   console.error(output.join('').split('\n').slice(-60).join('\n'));
 } finally {
   await client.disconnect().catch(() => {});
+  stopping = true;
   mendil.kill('SIGTERM');
   server.close();
   await sleep(500);

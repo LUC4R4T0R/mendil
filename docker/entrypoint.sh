@@ -7,15 +7,11 @@ log() { echo "$(date -u +%Y-%m-%dT%H:%M:%S.000Z) [entrypoint] $*"; }
 die() { log "ERROR: $*"; exit 1; }
 
 # --- Pterodactyl (its daemon sets P_SERVER_UUID) --------------------------------------------
-# The server's files live in /home/container (the only writable, persistent place there), and
-# the web panel listens on the port the panel assigned to this server.
+# The server's files live in /home/container, the only writable, persistent place there. Mendil
+# keeps its data under $HOME and puts the web panel on the server's port (src/config.js).
 if [ -n "${P_SERVER_UUID:-}" ]; then
   export HOME=/home/container
-  export TS3_CONFIG_DIR="${TS3_CONFIG_DIR:-/home/container/.ts3client}"
   export TS3_CLIENT_DIR="${TS3_CLIENT_DIR:-/home/container/ts3client}"
-  export PREFETCH_DIR="${PREFETCH_DIR:-/home/container/cache}"
-  export PANEL_PORT="${PANEL_PORT:-${SERVER_PORT:-8080}}"
-  mkdir -p "$TS3_CONFIG_DIR"
 fi
 
 # --- Started as root (Unraid and similar: --user 0 with PUID/PGID) ---------------------------

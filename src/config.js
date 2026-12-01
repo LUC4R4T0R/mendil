@@ -38,11 +38,16 @@ export function loadConfig() {
     throw new Error('TS3_HOST is not set. Copy .env.example to .env and fill in your server address.');
   }
 
+  // Under Pterodactyl (its daemon sets P_SERVER_UUID) the server folder, $HOME, is the only
+  // persistent place, and the web panel gets the port the panel assigned to the server. Only the
+  // native engine runs there: the TeamSpeak client needs a display and audio server.
+  const pterodactyl = Boolean(env.P_SERVER_UUID);
+
   const configDir = env.TS3_CONFIG_DIR || path.join(os.homedir(), '.ts3client');
   // Mendil's own persistent files live on the same volume as the TS3 identity.
   const dataDir = env.MENDIL_DATA_DIR || path.join(configDir, 'mendil');
 
-  const backend = (env.VOICE_BACKEND || 'classic').toLowerCase();
+  const backend = (env.VOICE_BACKEND || (pterodactyl ? 'native' : 'classic')).toLowerCase();
   if (!['classic', 'native'].includes(backend)) {
     throw new Error(`VOICE_BACKEND must be "classic" or "native", not "${env.VOICE_BACKEND}".`);
   }
@@ -92,7 +97,7 @@ export function loadConfig() {
       proxy: env.YTDLP_PROXY || '',
       cacheDir: path.join(dataDir, 'yt-dlp-cache'), // player JS etc.; speeds up extraction
       prefetch: bool(env.PREFETCH, true),
-      prefetchDir: env.PREFETCH_DIR || '/tmp/mendil-cache',
+      prefetchDir: env.PREFETCH_DIR || (pterodactyl ? path.join(os.homedir(), 'cache') : '/tmp/mendil-cache'),
       prefetchMaxDuration: int(env.PREFETCH_MAX_DURATION, 30 * 60, { min: 0 }),
     },
     radio: {
@@ -102,7 +107,7 @@ export function loadConfig() {
     },
     panel: {
       // 0 turns the web panel off. In Docker, publish the port to reach it (docs: guides/web-panel).
-      port: int(env.PANEL_PORT, 8080, { min: 0, max: 65535 }),
+      port: int(env.PANEL_PORT || (pterodactyl ? env.SERVER_PORT : ''), 8080, { min: 0, max: 65535 }),
       host: env.PANEL_HOST || '0.0.0.0',
       password: env.PANEL_PASSWORD || '',
       // Behind a reverse proxy, take the client address from X-Forwarded-For (for the login limit).
