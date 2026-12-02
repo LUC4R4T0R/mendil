@@ -24,7 +24,7 @@
         "installation": {
             "script": "#!/bin/bash\n# Mendil ships in its container image; the server folder only holds its data.\nmkdir -p /mnt/server/.ts3client /mnt/server/cache\necho \"Mendil is ready. Set the TeamSpeak server address and start it.\"\n",
             "container": "ghcr.io/pterodactyl/installers:debian",
-            "entrypoint": "bash"
+            "entrypoint": "/bin/bash"
         }
     },
     "variables": [

@@ -10,7 +10,7 @@ There are two eggs. Both import into Pterodactyl and Pelican the same way.
 | | Node.js egg (recommended) | Image egg |
 |---|---|---|
 | File | [`egg-mendil-nodejs.json`](https://raw.githubusercontent.com/ulaski/mendil/main/examples/pterodactyl/egg-mendil-nodejs.json) | [`egg-mendil.json`](https://raw.githubusercontent.com/ulaski/mendil/main/examples/pterodactyl/egg-mendil.json) |
-| Runs on | Pelican's stock Node.js image (`ghcr.io/parkervcp/yolks:nodejs_26`) | Mendil's own image (`ghcr.io/ulaski/mendil:native`) |
+| Runs on | Pelican's stock Node.js image (`ghcr.io/pelican-eggs/yolks:nodejs_26`) | Mendil's own image (`ghcr.io/ulaski/mendil:native`) |
 | Mendil itself | Downloaded into the server folder when you install the server | Inside the image |
 | yt-dlp | Keeps itself up to date | Updated with new Mendil images |
 | Updating Mendil | Reinstall the server | Restart the server, or reinstall it if your node keeps the old image |
