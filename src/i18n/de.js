@@ -33,7 +33,7 @@ export default {
   playlistAddedFrom: '{count} Titel wurden von {name} zur Warteschlange hinzugefügt.',
   tooLongSkipped: ' ({count} Titel wurden wegen ihrer Länge übersprungen)',
   playingNow: 'Spiele: {track} ({length})',
-  queued: 'In die Warteschlange eingereit (#{position}): {track} ({length})',
+  queued: 'In die Warteschlange eingereiht (#{position}): {track} ({length})',
 
   // search
   usageSearch: 'Verwendung: {prefix}search <Suchbegriffe>',
@@ -63,12 +63,12 @@ export default {
   loopModes: { off: 'Aus', one: 'Titel', all: 'Warteschlange' },
 
   // channel self-check (posted once per channel)
-  hintCodec: 'Achtung: Dieser Kanal verwendet {codec} (Qualitätsstufe {quality}). Dies mindert die Klangqualität. Ein Admin kann den Audio-Codec zu Opus Music in Qualitätsstufe 10 unstellen (Kanal bearbeiten → Audio).',
+  hintCodec: 'Achtung: Dieser Kanal verwendet {codec} (Qualitätsstufe {quality}). Dies mindert die Klangqualität. Ein Admin kann den Audio-Codec zu Opus Music in Qualitätsstufe 10 umstellen (Kanal bearbeiten → Audio).',
   hintQuality: "Achtung: Die Audio-Qualitätsstufe dieses Kanals ist {quality}. Für die Wiedergabe von Musik, sollte ein Admin sie auf 10 erhöhen (Kanal bearbeiten → Audio).",
-  hintTalkPower: 'Achtung: Niemand kann mich in diesem Kanal hören. Der Kanal erfordert eine Talk-Power von mindestens {needed} und Ich habe nur {have}. Ein Admin kann mir mehr Talk-Power geben oder mich zum Sprecher ernennen.',
+  hintTalkPower: 'Achtung: Niemand kann mich in diesem Kanal hören. Der Kanal erfordert eine Talk-Power von mindestens {needed} und ich habe nur {have}. Ein Admin kann mir mehr Talk-Power geben oder mich zum Sprecher ernennen.',
 
   // whoami
-  whoami: '{name}: deine eindeutige ID lautet [b]{uid}[/b], Servergruppen: {groups}, Rolle: {role}. Der Eigentümer den Bots kann diese bei ADMIN_UIDS / ADMIN_GROUPS oder ALLOWED_UIDS / ALLOWED_GROUPS eintragen.',
+  whoami: '{name}: deine eindeutige ID lautet [b]{uid}[/b], Servergruppen: {groups}, Rolle: {role}. Der Eigentümer des Bots kann diese bei ADMIN_UIDS / ADMIN_GROUPS oder ALLOWED_UIDS / ALLOWED_GROUPS eintragen.',
 
   // volume / channel
   volume: 'Lautstärke: {volume}%',
@@ -85,7 +85,7 @@ export default {
   moveNothing: 'Es befindet sich nur ein Titel in der Warteschlange.',
   moved: '{title} wurde zu Position {position} verschoben.',
   userLimit: 'Es warten bereits {max} Titel auf dich in der Warteschlange. Wünsche dir mehr sobald einer abgespielt wurde.',
-  userLimitSkipped: ' ({count} ausgelassen:  maximal {max} Titel pro Person)',
+  userLimitSkipped: ' ({count} ausgelassen: maximal {max} Titel pro Person)',
 
   // radio
   radioOn: '📻 Radiosender: {station}',
