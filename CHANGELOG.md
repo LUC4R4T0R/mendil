@@ -5,7 +5,11 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 ## [Unreleased]
 
+## [0.7.5] - 2026-12-04
+
 ### Changed
+- The FAQ explains how to get Spotify links working through an HTTP proxy when Spotify doesn't serve the bot's country (`NODE_USE_ENV_PROXY=1` and `HTTPS_PROXY`). ([#21](https://github.com/ulaski/mendil/issues/21))
+- Updated yt-dlp to 2026.11.23 and the native engine's TeamSpeak library (`@honeybbq/teamspeak`) to 1.0.0-beta.32.
 - The Node.js egg uses the yolk images at their new address, `ghcr.io/pelican-eggs/yolks` (the same images as `ghcr.io/parkervcp/yolks`), and both eggs start their install script with `/bin/bash`.
 
 ## [0.7.4] - 2026-12-01
@@ -183,7 +187,8 @@ First public version of 🧻 Mendil.
 - A `stats:` log line every 10 minutes, and `/tmp/mendil-health.json` with connection details.
 - English and Turkish chat messages (`BOT_LANGUAGE`). Adding a language means translating one file.
 
-[Unreleased]: https://github.com/ulaski/mendil/compare/v0.7.4...HEAD
+[Unreleased]: https://github.com/ulaski/mendil/compare/v0.7.5...HEAD
+[0.7.5]: https://github.com/ulaski/mendil/compare/v0.7.4...v0.7.5
 [0.7.4]: https://github.com/ulaski/mendil/compare/v0.7.3...v0.7.4
 [0.7.3]: https://github.com/ulaski/mendil/compare/v0.7.2...v0.7.3
 [0.7.2]: https://github.com/ulaski/mendil/compare/v0.7.1...v0.7.2
