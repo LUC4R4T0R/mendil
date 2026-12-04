@@ -80,7 +80,7 @@ export default {
   // seek / move / per-user limit
   usageSeek: 'Verwendung: {prefix}seek <1:30 | 90 | +30 | -10>',
   seeked: 'Zu {time} von {length} gesprungen.',
-  seekLive: "Livestreams und Radiosender können nicht gesucht werden.",
+  seekLive: "Livestreams und Radiosender können nicht gespult werden.",
   usageMove: 'Verwendung: {prefix}move <von> <nach>, Zahlen zwischen 1 und {max} von {prefix}queue.',
   moveNothing: 'Es befindet sich nur ein Titel in der Warteschlange.',
   moved: '{title} wurde zu Position {position} verschoben.',
