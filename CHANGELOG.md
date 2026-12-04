@@ -5,6 +5,9 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 ## [Unreleased]
 
+### Changed
+- The Node.js egg uses the yolk images at their new address, `ghcr.io/pelican-eggs/yolks` (the same images as `ghcr.io/parkervcp/yolks`), and both eggs start their install script with `/bin/bash`.
+
 ## [0.7.4] - 2026-12-01
 
 A Pterodactyl egg on Pelican's stock Node.js image.
