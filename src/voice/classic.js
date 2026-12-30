@@ -77,10 +77,11 @@ export class ClassicBackend extends EventEmitter {
 
   playsAnyCodec = false;
 
-  constructor({ ts3, player }, log) {
+  constructor({ ts3, player, bot }, log) {
     super();
     this.ts3 = ts3;
     this.log = log;
+    this.botConfig = bot;
     this.me = { clid: null, cid: null };
     this.audio = { kind: 'pulse', sink: player.sink };
     this.client = new Ts3ClientProcess({ ...ts3, log: log.child('ts3client') });
@@ -430,7 +431,11 @@ export class ClassicBackend extends EventEmitter {
   async listenerCount() {
     if (!this.#cq?.connected || !this.me.cid) return null;
     const clients = await this.#cq.send('clientlist');
-    return clients.filter((c) => c.cid === this.me.cid && c.clid !== this.me.clid && c.client_type !== '1').length;
+    return clients.filter((c) => c.cid === this.me.cid                                // only include clients in the same channel
+      && c.clid !== this.me.clid                                                      // ignore the bot itself by matching the client-id
+      && c.client_type !== '1'                                                        // the client must not be of type 1
+      && (c.client_output_muted !== '1' || this.botConfig.pauseWhenMuted === false)   // if `PAUSE_WHEN_MUTED` is set to true, ignore clients that have the output muted
+    ).length;
   }
 
   /** The clid of the (non-query) client with this nickname, case-insensitive, or null. */

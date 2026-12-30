@@ -81,6 +81,8 @@ export function loadConfig() {
       channelHints: bool(env.CHANNEL_HINTS, true),
       // Pause (and stop transmitting) while nobody else is in the bot's channel.
       pauseWhenAlone: bool(env.PAUSE_WHEN_ALONE, true),
+      // Pause (and stop transmitting) while everybody else has muted the bot.
+      pauseWhenMuted: bool(env.PAUSE_WHEN_MUTED, true),
       announceTracks: bool(env.ANNOUNCE_TRACKS, true),
     },
     player: {

@@ -51,10 +51,11 @@ export class NativeBackend extends EventEmitter {
 
   playsAnyCodec = true;
 
-  constructor({ ts3, voice, dataDir }, log) {
+  constructor({ ts3, voice, dataDir, bot }, log) {
     super();
     this.ts3 = ts3;
     this.log = log;
+    this.botConfig = bot;
     this.identityFile = path.join(dataDir, 'native-identity');
     this.me = { clid: null, cid: null };
     this.audio = {
@@ -373,7 +374,11 @@ export class NativeBackend extends EventEmitter {
     if (!this.connected || !this.me.cid) return null;
     let count = 0;
     for (const c of this.#client.view.clients.values()) {
-      if (c.type === 0 && c.id !== this.#client.clientID && String(c.channelID) === this.me.cid) count++;
+      if (c.type === 0                                                      // the client must be of type 0
+        && c.id !== this.#client.clientID                                   // ignore the bot itself
+        && String(c.channelID) === this.me.cid                              // only count clients in the same channel as the bot
+        && (!c.isOutputMuted || this.botConfig.pauseWhenMuted === false)   // if `PAUSE_WHEN_MUTED` is set to true, ignore clients that have the output muted
+      ) count++;
     }
     return count;
   }
